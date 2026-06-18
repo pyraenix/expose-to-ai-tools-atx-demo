@@ -1,0 +1,30 @@
+You are working in order-service, a Python FastAPI microservice for order and user management with in-memory storage.
+
+Tech stack: Python >= 3.11, FastAPI >= 0.109.0, Pydantic >= 2.0, uvicorn >= 0.27.0, structlog >= 24.0, httpx >= 0.27.0, pytest >= 7.0, pytest-asyncio >= 0.23.0, Ruff >= 0.4.0, Hatchling build system.
+
+Build: pip install -e ".[dev]"
+Test: pytest
+Lint: ruff check src/ tests/
+Format: ruff format src/ tests/
+Run: uvicorn src.main:app --reload
+
+Rules:
+- Use Python 3.11+ type syntax: dict[str, str], list[int], X | None. Never use typing.Dict, typing.List, or typing.Optional.
+- Every module file must have a module-level docstring.
+- Line length limit is 100 characters.
+- Use snake_case for functions, variables, and file names. Use PascalCase for classes.
+- Import order: stdlib, third-party, local (src. prefix). Enforced by Ruff isort.
+- Use structlog.get_logger() for all logging. Never use print() or stdlib logging directly.
+- Raise fastapi.HTTPException for error responses in route handlers.
+- Generate IDs with str(uuid.uuid4()).
+- Use datetime.now(timezone.utc) for all timestamps.
+- Always specify response_model= and status_code= on route decorators.
+- Use APIRouter for all routes. Never decorate directly on the app instance.
+- Instantiate services as module-level singletons in router files.
+- All API tests must be async using httpx.AsyncClient with ASGITransport.
+
+Never modify: pyproject.toml [build-system] section, __pycache__/, .git/
+
+When adding a new API endpoint, follow the pattern in src/api/orders.py: create schema in src/schemas/, service in src/services/, router in src/api/, register in src/main.py.
+
+When writing tests, follow the pattern in tests/test_orders.py: async client fixture with ASGITransport, async test functions, assert status codes and response bodies.
